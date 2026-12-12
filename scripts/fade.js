@@ -1,8 +1,6 @@
-globalThis.isPlayerDead = false;
-globalThis.playerRespawned = false;
-globalThis.fadeTargetLayout = "Game";
-
 export function fade(runtime) {
+    globalThis.isPlayerDead = false;
+    globalThis.playerRespawned = false;
     globalThis.fading = false;
     globalThis.fadeOut = false;
     globalThis.fadeTimer = 0;

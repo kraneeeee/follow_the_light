@@ -1,0 +1,63 @@
+{
+	"name": "heart_full_1",
+	"plugin-id": "Sprite",
+	"sid": 101172538373716,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "grayscale",
+			"name": "Grayscale"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 1275,
+						"height": 1233,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3154048,
+						"collisionPoly": {
+							"points": [
+								0.33725490196078434,
+								0.21735604217356042,
+								0.659607843137255,
+								0.21735604217356042,
+								0.7937254901960784,
+								0.28629359286293593,
+								0.8196078431372549,
+								0.32522303325223034,
+								0.8188235294117647,
+								0.5304136253041363,
+								0.483921568627451,
+								0.8231954582319546,
+								0.12784313725490196,
+								0.7769667477696675
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 357523921901949,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

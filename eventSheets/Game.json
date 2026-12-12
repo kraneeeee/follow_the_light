@@ -2,6 +2,16 @@
 	"name": "Game",
 	"events": [
 		{
+			"eventType": "variable",
+			"name": "targetZoom",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 971480513560055
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
@@ -456,6 +466,15 @@
 					}
 				},
 				{
+					"id": "set-instvar-value",
+					"objectClass": "player",
+					"sid": 695371566328021,
+					"parameters": {
+						"instance-variable": "Health",
+						"value": "3"
+					}
+				},
+				{
 					"type": "script",
 					"language": "javascript",
 					"script": [
@@ -513,20 +532,353 @@
 					}
 				},
 				{
-					"id": "set-layout-scale",
-					"objectClass": "System",
-					"sid": 803999169572685,
-					"parameters": {
-						"scale": "0.8"
-					}
-				},
-				{
 					"id": "destroy",
 					"objectClass": "dog_trigger",
 					"sid": 649185474028334
 				}
 			],
 			"sid": 111654955196081
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "player",
+					"sid": 999957310861286,
+					"parameters": {
+						"object": "dog"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "player",
+					"sid": 882823755248834,
+					"parameters": {
+						"instance-variable": "Health",
+						"comparison": 4,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "subtract-from-instvar",
+					"objectClass": "player",
+					"sid": 283947468992414,
+					"parameters": {
+						"instance-variable": "Health",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "player",
+					"sid": 627387764417208,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 144166539678916,
+					"parameters": {
+						"audio-file": {
+							"path": "damageSound"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"\""
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 571239157028859,
+					"parameters": {
+						"audio-file": {
+							"path": "damageSound"
+						},
+						"loop": "not-looping",
+						"volume": "-20",
+						"stereo-pan": "0",
+						"tag-optional": "\"\""
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 981932886879463,
+					"parameters": {
+						"seconds": "0.2",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "player",
+					"sid": 669610071486300,
+					"parameters": {
+						"visibility": "visible"
+					}
+				}
+			],
+			"sid": 587405378429372
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "player",
+					"sid": 576696660716737,
+					"parameters": {
+						"instance-variable": "Health",
+						"comparison": 0,
+						"value": "3"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-effect-enabled",
+					"objectClass": "heart_full_3",
+					"sid": 913023406655827,
+					"parameters": {
+						"mode": "disable",
+						"effect": "\"Grayscale\""
+					}
+				},
+				{
+					"id": "set-effect-enabled",
+					"objectClass": "heart_full_2",
+					"sid": 409508903589144,
+					"parameters": {
+						"mode": "disable",
+						"effect": "\"Grayscale\""
+					}
+				},
+				{
+					"id": "set-effect-enabled",
+					"objectClass": "heart_full_1",
+					"sid": 965822416098277,
+					"parameters": {
+						"mode": "disable",
+						"effect": "\"Grayscale\""
+					}
+				}
+			],
+			"sid": 351083140467454
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "player",
+					"sid": 701514539113435,
+					"parameters": {
+						"instance-variable": "Health",
+						"comparison": 0,
+						"value": "2"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-effect-enabled",
+					"objectClass": "heart_full_3",
+					"sid": 320686983607659,
+					"parameters": {
+						"mode": "enable",
+						"effect": "\"Grayscale\""
+					}
+				}
+			],
+			"sid": 338817824531909
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "player",
+					"sid": 522666664390792,
+					"parameters": {
+						"instance-variable": "Health",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-effect-enabled",
+					"objectClass": "heart_full_3",
+					"sid": 331024613884682,
+					"parameters": {
+						"mode": "enable",
+						"effect": "\"Grayscale\""
+					}
+				},
+				{
+					"id": "set-effect-enabled",
+					"objectClass": "heart_full_2",
+					"sid": 238562727305338,
+					"parameters": {
+						"mode": "enable",
+						"effect": "\"Grayscale\""
+					}
+				}
+			],
+			"sid": 665222319590921
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "player",
+					"sid": 911837465132782,
+					"parameters": {
+						"instance-variable": "Health",
+						"comparison": 3,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-effect-enabled",
+					"objectClass": "heart_full_3",
+					"sid": 545994989758159,
+					"parameters": {
+						"mode": "enable",
+						"effect": "\"Grayscale\""
+					}
+				},
+				{
+					"id": "set-effect-enabled",
+					"objectClass": "heart_full_2",
+					"sid": 647589608579431,
+					"parameters": {
+						"mode": "enable",
+						"effect": "\"Grayscale\""
+					}
+				},
+				{
+					"id": "set-effect-enabled",
+					"objectClass": "heart_full_1",
+					"sid": 976944432731316,
+					"parameters": {
+						"mode": "enable",
+						"effect": "\"Grayscale\""
+					}
+				}
+			],
+			"sid": 973716717835479
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "player",
+					"sid": 317894411694355,
+					"parameters": {
+						"instance-variable": "Health",
+						"comparison": 3,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"globalThis.isPlayerDead = true;"
+					]
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "player",
+					"sid": 610024368198414,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "player",
+					"sid": 853084617537908,
+					"behaviorType": "Platform",
+					"parameters": {
+						"state": "disabled"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 891723633646989,
+					"parameters": {
+						"seconds": "3",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "player",
+					"sid": 516305283924458,
+					"behaviorType": "Platform",
+					"parameters": {
+						"state": "enabled"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "player",
+					"sid": 711500059391800,
+					"parameters": {
+						"instance-variable": "Health",
+						"value": "3"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "player",
+					"sid": 981643565642929,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "player",
+					"sid": 625736256978928,
+					"parameters": {
+						"x": "player.X",
+						"y": "player.Y"
+					}
+				},
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"globalThis.isPlayerDead = false;"
+					]
+				},
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"globalThis.playerRespawned = true;"
+					]
+				}
+			],
+			"sid": 806092501307387
 		}
 	],
 	"sid": 480381964951787

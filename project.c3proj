@@ -8,6 +8,13 @@
 	"usedAddons": [
 		{
 			"type": "plugin",
+			"id": "Audio",
+			"name": "Audio",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
 			"id": "Browser",
 			"name": "Browser",
 			"author": "Scirra",
@@ -68,12 +75,23 @@
 			"name": "Solid",
 			"author": "Scirra",
 			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "grayscale",
+			"name": "Grayscale",
+			"author": "Scirra",
+			"bundled": false
 		}
 	],
 	"uniqueId": "8p8lqki1q9g",
 	"objectTypes": {
 		"items": [
-			"Keyboard"
+			"Keyboard",
+			"bg_",
+			"bg_3",
+			"Audio",
+			"tip"
 		],
 		"subfolders": [
 			{
@@ -112,7 +130,8 @@
 						"items": [
 							"ground",
 							"invisible_ground",
-							"pit"
+							"pit",
+							"underground"
 						],
 						"subfolders": [],
 						"name": "ground"
@@ -153,7 +172,12 @@
 						"name": "player"
 					},
 					{
-						"items": [],
+						"items": [
+							"player_icon",
+							"heart_full_1",
+							"heart_full_2",
+							"heart_full_3"
+						],
 						"subfolders": [],
 						"name": "gui"
 					}
@@ -293,6 +317,14 @@
 					"name": "ui_hover.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 801001001001009,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "damageSound.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 216388059663345,
 					"file-info": {
 						"purpose": "none"
 					}
