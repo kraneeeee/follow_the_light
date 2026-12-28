@@ -61,14 +61,66 @@
 			],
 			"actions": [
 				{
-					"type": "script",
-					"language": "javascript",
-					"script": [
-						"globalThis.fading = true;"
-					]
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 453521474272541,
+					"parameters": {
+						"variable": "fading",
+						"value": "true"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 407649330741734,
+					"parameters": {
+						"variable": "fadeSpeed",
+						"value": "2"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 774298675158328,
+					"parameters": {
+						"seconds": "3",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 480565988910012,
+					"parameters": {
+						"layout": "Game"
+					}
 				}
 			],
 			"sid": 664598133884535
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 867331925057518,
+					"parameters": {
+						"variable": "fading"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "black_screen",
+					"sid": 898339471058433,
+					"parameters": {
+						"opacity": "lerp(black_screen.Opacity, 100, fadeSpeed * dt)"
+					}
+				}
+			],
+			"sid": 774215979664736
 		}
 	],
 	"sid": 106740561620560

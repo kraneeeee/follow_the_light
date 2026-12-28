@@ -1,0 +1,10 @@
+{
+	"name": "tip_exit",
+	"plugin-id": "Text",
+	"sid": 407849762354552,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

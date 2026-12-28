@@ -1,0 +1,66 @@
+{
+	"name": "button_on",
+	"plugin-id": "Sprite",
+	"sid": 319222607366769,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "solid",
+			"name": "Solid",
+			"sid": 431487824477490
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 71,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2431723,
+						"collisionPoly": {
+							"points": [
+								0.056,
+								0,
+								0.94,
+								0,
+								0.944000040690104,
+								0.5164318174263681,
+								1,
+								0.5281688887188692,
+								1,
+								1,
+								0,
+								1,
+								0.006666768391927079,
+								0.5352112317868801,
+								0.05599992879231772,
+								0.5187793427230046
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 923682747440979,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

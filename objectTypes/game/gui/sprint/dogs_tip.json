@@ -1,0 +1,10 @@
+{
+	"name": "dogs_tip",
+	"plugin-id": "Text",
+	"sid": 109836565325480,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

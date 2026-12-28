@@ -88,10 +88,8 @@
 	"objectTypes": {
 		"items": [
 			"Keyboard",
-			"bg_",
-			"bg_3",
 			"Audio",
-			"tip"
+			"end_barrier"
 		],
 		"subfolders": [
 			{
@@ -131,7 +129,9 @@
 							"ground",
 							"invisible_ground",
 							"pit",
-							"underground"
+							"underground",
+							"slope",
+							"water"
 						],
 						"subfolders": [],
 						"name": "ground"
@@ -141,7 +141,9 @@
 							"bg_1",
 							"bush",
 							"small_bush",
-							"bg_2"
+							"bg_2",
+							"bg_",
+							"bg_3"
 						],
 						"subfolders": [],
 						"name": "bg"
@@ -159,7 +161,23 @@
 							"brick",
 							"tree_2",
 							"dog_trigger",
-							"dog"
+							"dog",
+							"sprint_trigger",
+							"Sprite",
+							"bridge",
+							"button_off",
+							"button_on",
+							"solid_wall_1",
+							"solid_wall_2",
+							"wall_to_crawl",
+							"tree_for_slingshot",
+							"structure",
+							"tree_3",
+							"deer",
+							"cage",
+							"autowalk_trigger",
+							"boss_trigger",
+							"boss_near_trigger"
 						],
 						"subfolders": [],
 						"name": "other"
@@ -176,9 +194,20 @@
 							"player_icon",
 							"heart_full_1",
 							"heart_full_2",
-							"heart_full_3"
+							"heart_full_3",
+							"tip",
+							"tip_exit"
 						],
-						"subfolders": [],
+						"subfolders": [
+							{
+								"items": [
+									"sprint_tip",
+									"dogs_tip"
+								],
+								"subfolders": [],
+								"name": "sprint"
+							}
+						],
 						"name": "gui"
 					}
 				],
@@ -325,6 +354,14 @@
 					"name": "damageSound.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 216388059663345,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "deer_summon.webm.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 775118230323283,
 					"file-info": {
 						"purpose": "none"
 					}

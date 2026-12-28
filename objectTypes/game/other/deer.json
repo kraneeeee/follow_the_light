@@ -1,0 +1,195 @@
+{
+	"name": "deer",
+	"plugin-id": "Sprite",
+	"sid": 547738557026143,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Bullet",
+			"name": "Bullet",
+			"sid": 794480870032287
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 1024,
+						"height": 1024,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2024715,
+						"collisionPoly": {
+							"points": [
+								0.6640625,
+								0.0263671875,
+								0.71484375,
+								0.12890625,
+								0.775390625,
+								0.681640625,
+								0.701171875,
+								0.9755859375,
+								0.5175782144069672,
+								0.9384764730930328,
+								0.5205078721046448,
+								0.6337890326976776,
+								0.2607422471046448,
+								0.6215820461511612,
+								0.1806640625,
+								0.49609375,
+								0.1787109375,
+								0.451171875,
+								0.36425772309303284,
+								0.4199218451976776,
+								0.4404296875,
+								0.052734375
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 1024,
+						"height": 1024,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3277420,
+						"collisionPoly": {
+							"points": [
+								0.6640625,
+								0.0263671875,
+								0.71484375,
+								0.12890625,
+								0.7880859375,
+								0.9462890625,
+								0.4169921875,
+								0.927734375,
+								0.4824220538139343,
+								0.6669922024011612,
+								0.1806640625,
+								0.49609375,
+								0.1787109375,
+								0.451171875,
+								0.37207046151161194,
+								0.3886718526482582,
+								0.55224609375,
+								0.03955078125
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 454019862092687,
+				"name": "Run",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 4
+			},
+			{
+				"frames": [
+					{
+						"width": 1024,
+						"height": 1024,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8644766,
+						"collisionPoly": {
+							"points": [
+								0.6640625,
+								0.0263671875,
+								0.71484375,
+								0.12890625,
+								0.775390625,
+								0.681640625,
+								0.701171875,
+								0.9755859375,
+								0.5175782144069672,
+								0.9384764730930328,
+								0.5205078721046448,
+								0.6337890326976776,
+								0.2607422471046448,
+								0.6215820461511612,
+								0.1806640625,
+								0.49609375,
+								0.1787109375,
+								0.451171875,
+								0.36425772309303284,
+								0.4199218451976776,
+								0.4404296875,
+								0.052734375
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 1024,
+						"height": 1024,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4221586,
+						"collisionPoly": {
+							"points": [
+								0.6640625,
+								0.0263671875,
+								0.71484375,
+								0.12890625,
+								0.7880859375,
+								0.9462890625,
+								0.4169921875,
+								0.927734375,
+								0.4824220538139343,
+								0.6669922024011612,
+								0.1806640625,
+								0.49609375,
+								0.1787109375,
+								0.451171875,
+								0.37207046151161194,
+								0.3886718526482582,
+								0.55224609375,
+								0.03955078125
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 680153128594518,
+				"name": "Walk",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 2
+			}
+		],
+		"subfolders": []
+	}
+}

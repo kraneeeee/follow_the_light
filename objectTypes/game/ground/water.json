@@ -1,0 +1,60 @@
+{
+	"name": "water",
+	"plugin-id": "Sprite",
+	"sid": 586890982085604,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 1580,
+						"height": 200,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7108545,
+						"collisionPoly": {
+							"points": [
+								0.33037968889067443,
+								0.33000007629394523,
+								0.3987341579002669,
+								0.31999984741210935,
+								0.8360759493670885,
+								0.4400000762939451,
+								1,
+								0.475,
+								1,
+								1,
+								0,
+								1,
+								0.004430379746835443,
+								0.435,
+								0.03734177215189873,
+								0.39
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 244997089682748,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}
