@@ -51,7 +51,6 @@ function loadSavedVolumes() {
 		if (typeof data.music === "number") musicMul = clamp01(data.music);
 		if (typeof data.sfx === "number") sfxMul = clamp01(data.sfx);
 	} catch (e) {
-		console.warn("[gameAudio] could not load volume settings", e);
 	}
 }
 
@@ -62,7 +61,6 @@ function saveVolumes() {
 			JSON.stringify({ music: musicMul, sfx: sfxMul })
 		);
 	} catch (e) {
-		console.warn("[gameAudio] could not save volume settings", e);
 	}
 }
 
@@ -139,7 +137,6 @@ async function unlockAudio() {
 		try {
 			await audioCtx.resume();
 		} catch (e) {
-			console.warn("[gameAudio] resume failed", e);
 			return false;
 		}
 	}
@@ -166,7 +163,6 @@ async function resolveMediaUrl(fileName) {
 			const url = result && typeof result.then === "function" ? await result : result;
 			if (url) return url;
 		} catch (e) {
-			console.warn("[gameAudio] getMediaFileUrl failed, fallback", e);
 		}
 	}
 
@@ -176,7 +172,6 @@ async function resolveMediaUrl(fileName) {
 			const url = result && typeof result.then === "function" ? await result : result;
 			if (url) return url;
 		} catch (e) {
-			console.warn("[gameAudio] getProjectFileUrl failed, fallback", e);
 		}
 	}
 
@@ -191,7 +186,6 @@ async function fetchMediaArrayBuffer(fileName) {
 		try {
 			return await assets.fetchArrayBuffer(path);
 		} catch (e) {
-			console.warn("[gameAudio] assets.fetchArrayBuffer failed, trying fetch()", e);
 		}
 	}
 
@@ -280,7 +274,6 @@ async function playSfx(fileName, volume) {
 		const buffer = await loadBuffer(fileName);
 		startBuffer(buffer, sfxVolumeFor(volume), false);
 	} catch (e) {
-		console.warn("[gameAudio] sfx failed:", fileName, e);
 	}
 }
 
@@ -304,7 +297,6 @@ async function playLoop(fileName, volume, slot) {
 			pendingAmbience = null;
 		}
 	} catch (htmlErr) {
-		console.warn("[gameAudio] HTMLAudio loop failed, trying WebAudio:", fileName, htmlErr);
 		try {
 			const buffer = await loadBuffer(fileName);
 			const entry = startBuffer(buffer, volume, true);
@@ -339,7 +331,6 @@ async function playLoop(fileName, volume, slot) {
 				pendingAmbience = null;
 			}
 		} catch (e) {
-			console.warn("[gameAudio] loop failed:", fileName, e);
 		}
 	}
 }
@@ -408,8 +399,6 @@ async function onLayoutStart() {
 	hoverInst = null;
 	leftDown = false;
 
-	console.log("[gameAudio] layout:", name, "unlocked=", unlocked);
-
 	if (name === "MainMenu") {
 		stopHtmlAudio(ambienceEl);
 		ambienceEl = null;
@@ -471,12 +460,14 @@ function updatePlayer() {
 	const onFloor = !!platform.isOnFloor;
 	const moving = !!platform.isMoving;
 	const dead = !!globalThis.isPlayerDead;
+	const autoWalk = player.instVars.AutoWalk
+	const isRunning = player.instVars.isPlayerRunning
 
 	let shiftDown = false;
 	const kb = runtime.objects.Keyboard;
 	if (kb) {
 		try {
-			shiftDown = kb.isKeyDown("Shift");
+			shiftDown = kb.isKeyDown("Shift") && isRunning;
 		} catch (e) {
 			shiftDown = false;
 		}
@@ -491,7 +482,7 @@ function updatePlayer() {
 		footstepTimer = 0;
 	}
 
-	if (!dead && onFloor && moving) {
+	if (!dead && onFloor && moving && !autoWalk) {
 		const interval = shiftDown ? 0.28 : 0.45;
 		footstepTimer += runtime.dt;
 		if (footstepTimer >= interval) {
@@ -542,5 +533,4 @@ export function initGameAudio(rt) {
 		onLayoutStart();
 	});
 	runtime.addEventListener("tick", onTick);
-	console.log("[gameAudio] ready, mediaFolder=", JSON.stringify((runtime.assets && runtime.assets.mediaFolder) || ""));
 }

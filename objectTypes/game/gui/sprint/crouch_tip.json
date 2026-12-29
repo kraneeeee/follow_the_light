@@ -1,0 +1,10 @@
+{
+	"name": "crouch_tip",
+	"plugin-id": "Text",
+	"sid": 581334497994244,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

@@ -79,6 +79,15 @@
 					}
 				},
 				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 926275218699940,
+					"parameters": {
+						"variable": "VideoToPlay",
+						"value": "\"intro\""
+					}
+				},
+				{
 					"id": "wait",
 					"objectClass": "System",
 					"sid": 774298675158328,
@@ -90,9 +99,9 @@
 				{
 					"id": "go-to-layout",
 					"objectClass": "System",
-					"sid": 480565988910012,
+					"sid": 101887524450383,
 					"parameters": {
-						"layout": "Game"
+						"layout": "Videos"
 					}
 				}
 			],
@@ -121,6 +130,26 @@
 				}
 			],
 			"sid": 774215979664736
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 358276046855325
+				}
+			],
+			"actions": [
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"console.log(runtime.objects.black_screen.getFirstInstance().opacity)"
+					]
+				}
+			],
+			"sid": 226262104332577
 		}
 	],
 	"sid": 106740561620560

@@ -49,6 +49,20 @@
 			"bundled": false
 		},
 		{
+			"type": "plugin",
+			"id": "progressbar",
+			"name": "Progress bar",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "video",
+			"name": "Video",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
 			"type": "behavior",
 			"id": "Bullet",
 			"name": "Bullet",
@@ -89,7 +103,7 @@
 		"items": [
 			"Keyboard",
 			"Audio",
-			"end_barrier"
+			"Sprite2"
 		],
 		"subfolders": [
 			{
@@ -156,8 +170,6 @@
 							"blink_light",
 							"shadow",
 							"barrier",
-							"stamina_empty",
-							"stamina_full",
 							"brick",
 							"tree_2",
 							"dog_trigger",
@@ -177,7 +189,15 @@
 							"cage",
 							"autowalk_trigger",
 							"boss_trigger",
-							"boss_near_trigger"
+							"boss_near_trigger",
+							"player_after_boss_fight_trigger",
+							"crouch_trigger",
+							"ProgressBar",
+							"stamina_empty",
+							"stamina_full",
+							"boss_stop_trigger",
+							"flash",
+							"end_barrier"
 						],
 						"subfolders": [],
 						"name": "other"
@@ -202,7 +222,8 @@
 							{
 								"items": [
 									"sprint_tip",
-									"dogs_tip"
+									"dogs_tip",
+									"crouch_tip"
 								],
 								"subfolders": [],
 								"name": "sprint"
@@ -212,6 +233,14 @@
 					}
 				],
 				"name": "game"
+			},
+			{
+				"items": [
+					"video",
+					"bg"
+				],
+				"subfolders": [],
+				"name": "videos"
 			}
 		]
 	},
@@ -227,14 +256,17 @@
 	"layouts": {
 		"items": [
 			"MainMenu",
-			"Game"
+			"Game",
+			"Videos"
 		],
 		"subfolders": []
 	},
 	"eventSheets": {
 		"items": [
 			"MainMenu",
-			"Game"
+			"Game",
+			"Videos",
+			"Event sheet 1"
 		],
 		"subfolders": []
 	},
@@ -399,7 +431,24 @@
 			"subfolders": []
 		},
 		"video": {
-			"items": [],
+			"items": [
+				{
+					"name": "ending.mp4",
+					"type": "video/mp4",
+					"sid": 446031268501871,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "intro.mp4",
+					"type": "video/mp4",
+					"sid": 104785743421947,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
 			"subfolders": []
 		},
 		"font": {

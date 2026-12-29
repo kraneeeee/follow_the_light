@@ -21,6 +21,18 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 8624049,
+						"collisionPoly": {
+							"points": [
+								0.00399993896484375,
+								0.49200012207031274,
+								1,
+								0.48000000000000026,
+								1,
+								1,
+								0,
+								1
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""

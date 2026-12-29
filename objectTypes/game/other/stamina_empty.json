@@ -1,7 +1,7 @@
 {
 	"name": "stamina_empty",
 	"plugin-id": "Sprite",
-	"sid": 600383096184854,
+	"sid": 255826092937101,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -12,35 +12,33 @@
 			{
 				"frames": [
 					{
-						"width": 400,
-						"height": 50,
+						"width": 1000,
+						"height": 52,
 						"originX": 0.5,
 						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3002932,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
-					},
-					{
-						"width": 400,
-						"height": 50,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 4265075,
+						"imageSpriteId": 1776263,
+						"collisionPoly": {
+							"points": [
+								0.02,
+								0,
+								0.98,
+								0,
+								0.98,
+								1,
+								0.02,
+								1
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 757218026041824,
+				"sid": 551282985043606,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

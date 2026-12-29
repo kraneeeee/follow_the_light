@@ -1,0 +1,125 @@
+{
+	"name": "Videos",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-playback-event",
+					"objectClass": "video",
+					"sid": 756900651899428,
+					"parameters": {
+						"event": "ended"
+					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 479310624118599,
+					"parameters": {
+						"variable": "VideoToPlay",
+						"comparison": 0,
+						"value": "\"intro\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 789609935691207,
+					"parameters": {
+						"seconds": "3",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "video",
+					"sid": 700988773821888,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 397370338909346,
+					"parameters": {
+						"layout": "Game"
+					}
+				}
+			],
+			"sid": 484415353907194
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 916729392184141
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 548447792059746,
+					"parameters": {
+						"variable": "VideoToPlay",
+						"comparison": 0,
+						"value": "\"intro\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-source-2",
+					"objectClass": "video",
+					"sid": 579430067173785,
+					"parameters": {
+						"primary-source": "\"intro.mp4\"",
+						"primary-format": "mp4-h264",
+						"secondary-source": "\"\"",
+						"secondary-format": "webm-vp9"
+					}
+				}
+			],
+			"sid": 958961022389868
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 696559817831095
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 544774961206261,
+					"parameters": {
+						"variable": "VideoToPlay",
+						"comparison": 0,
+						"value": "\"ending\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-source-2",
+					"objectClass": "video",
+					"sid": 972048384996543,
+					"parameters": {
+						"primary-source": "\"ending.mp4\"",
+						"primary-format": "mp4-h264",
+						"secondary-source": "\"\"",
+						"secondary-format": "webm-vp9"
+					}
+				}
+			],
+			"sid": 558467607350017
+		}
+	],
+	"sid": 901749279169825
+}
