@@ -23,6 +23,8 @@ let settingsReturnTo = "menu";
 let escDown = false;
 let savedPlatformEnabled = true;
 let savedDogBullet = [];
+let savedMenuButtons = [];
+let inputBlockBound = false;
 
 function ensureStyles() {
 	if (document.getElementById("ftl-ui-styles")) return;
@@ -43,7 +45,8 @@ function ensureStyles() {
 		}
 		#ftl-ui-root.ftl-open {
 			pointer-events: auto;
-			background: rgba(4, 8, 10, 0.55);
+			background: rgba(4, 8, 10, 0.78);
+			cursor: default;
 		}
 		.ftl-panel {
 			display: none;
@@ -173,9 +176,15 @@ function buildUi() {
 	musicValueEl = root.querySelector("#ftl-music-value");
 	sfxValueEl = root.querySelector("#ftl-sfx-value");
 
-	root.addEventListener("pointerdown", (e) => e.stopPropagation());
-	root.addEventListener("pointerup", (e) => e.stopPropagation());
-	root.addEventListener("click", (e) => e.stopPropagation());
+	const stopUiEvent = (e) => {
+		e.stopPropagation();
+	};
+	["pointerdown", "pointerup", "pointermove", "mousedown", "mouseup", "mousemove", "click", "dblclick", "touchstart", "touchend", "touchmove", "wheel"].forEach((type) => {
+		root.addEventListener(type, stopUiEvent);
+	});
+	root.addEventListener("pointerdown", (e) => {
+		if (e.target === root) e.preventDefault();
+	});
 
 	root.querySelectorAll(".ftl-btn").forEach((btn) => {
 		btn.addEventListener("mouseenter", () => playUiHover());
@@ -206,11 +215,108 @@ function syncSliders() {
 	sfxValueEl.textContent = s + "%";
 }
 
-function setMenuButtonsVisible(visible) {
-	const family = runtime.objects.MenuButtons;
-	if (!family) return;
-	for (const inst of family.getAllInstances()) {
-		inst.isVisible = visible;
+function getMenuButtonInstances() {
+	const out = [];
+	const seen = new Set();
+	const addAll = (objType) => {
+		if (!objType || typeof objType.getAllInstances !== "function") return;
+		for (const inst of objType.getAllInstances()) {
+			if (seen.has(inst.uid)) continue;
+			seen.add(inst.uid);
+			out.push(inst);
+		}
+	};
+	addAll(runtime.objects.MenuButtons);
+	addAll(runtime.objects.play);
+	addAll(runtime.objects.settings);
+	addAll(runtime.objects.exit);
+	return out;
+}
+
+function setMenuButtonsBlocked(blocked) {
+	const insts = getMenuButtonInstances();
+	if (blocked) {
+		if (!savedMenuButtons.length) {
+			savedMenuButtons = insts.map((inst) => ({
+				uid: inst.uid,
+				x: inst.x,
+				y: inst.y,
+				visible: inst.isVisible !== false
+			}));
+		}
+		for (const inst of insts) {
+			inst.isVisible = false;
+			try {
+				inst.isCollisionEnabled = false;
+			} catch (e) {
+				/* ignore */
+			}
+			inst.x = -10000;
+			inst.y = -10000;
+		}
+		return;
+	}
+
+	for (const inst of insts) {
+		const saved = savedMenuButtons.find((s) => s.uid === inst.uid);
+		if (saved) {
+			inst.x = saved.x;
+			inst.y = saved.y;
+			inst.isVisible = saved.visible;
+		} else {
+			inst.isVisible = true;
+		}
+		try {
+			inst.isCollisionEnabled = true;
+		} catch (e) {
+			/* ignore */
+		}
+	}
+	savedMenuButtons = [];
+}
+
+function isOverlayOpen() {
+	return mode !== "none";
+}
+
+function isEventForOverlay(e) {
+	if (!root || !e) return false;
+	const t = e.target;
+	return t === root || (t && root.contains(t));
+}
+
+function blockBackgroundInput(e) {
+	if (!isOverlayOpen()) return;
+	if (isEventForOverlay(e)) return;
+	e.preventDefault();
+	e.stopPropagation();
+	if (typeof e.stopImmediatePropagation === "function") {
+		e.stopImmediatePropagation();
+	}
+}
+
+function bindInputBlockers() {
+	if (inputBlockBound) return;
+	inputBlockBound = true;
+	const types = [
+		"pointerdown",
+		"pointerup",
+		"pointermove",
+		"mousedown",
+		"mouseup",
+		"mousemove",
+		"click",
+		"dblclick",
+		"auxclick",
+		"contextmenu",
+		"touchstart",
+		"touchend",
+		"touchmove",
+		"wheel"
+	];
+	for (const type of types) {
+		window.addEventListener(type, blockBackgroundInput, true);
+		document.addEventListener(type, blockBackgroundInput, true);
 	}
 }
 
@@ -264,7 +370,11 @@ function showPanels() {
 	settingsPanel.classList.toggle("ftl-visible", mode === "settings");
 	pausePanel.setAttribute("aria-hidden", mode === "pause" ? "false" : "true");
 	settingsPanel.setAttribute("aria-hidden", mode === "settings" ? "false" : "true");
-	globalThis.ftlUiBlocksMenu = open && runtime.layout && runtime.layout.name === "MainMenu";
+	const onMenu = runtime.layout && runtime.layout.name === "MainMenu";
+	globalThis.ftlUiBlocksMenu = open && onMenu;
+	if (onMenu) {
+		setMenuButtonsBlocked(open);
+	}
 }
 
 function openPause() {
@@ -284,9 +394,6 @@ function closePauseResume() {
 function openSettings(from) {
 	settingsReturnTo = from === "pause" ? "pause" : "menu";
 	mode = "settings";
-	if (settingsReturnTo === "menu") {
-		setMenuButtonsVisible(false);
-	}
 	syncSliders();
 	showPanels();
 }
@@ -299,7 +406,6 @@ function closeSettings() {
 	}
 	mode = "none";
 	showPanels();
-	setMenuButtonsVisible(true);
 }
 
 function exitToMainMenu() {
@@ -369,8 +475,9 @@ function onLayoutStart() {
 	if (runtime.layout && runtime.layout.name === "Game") {
 		setGameplayPaused(false);
 	}
+	savedMenuButtons = [];
 	if (runtime.layout && runtime.layout.name === "MainMenu") {
-		setMenuButtonsVisible(true);
+		setMenuButtonsBlocked(false);
 	}
 }
 
@@ -383,11 +490,19 @@ export function initUiMenus(rt) {
 	buildUi();
 	syncSliders();
 	showPanels();
+	bindInputBlockers();
 
 	window.addEventListener("keydown", onKeyDown);
 	window.addEventListener("keyup", onKeyUp);
 
 	runtime.addEventListener("afteranylayoutstart", () => {
 		onLayoutStart();
+	});
+	runtime.addEventListener("tick", () => {
+		if (!runtime.layout || runtime.layout.name !== "MainMenu") return;
+		if (mode !== "none") {
+			setMenuButtonsBlocked(true);
+			globalThis.ftlUiBlocksMenu = true;
+		}
 	});
 }

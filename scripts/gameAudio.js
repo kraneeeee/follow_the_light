@@ -3,6 +3,7 @@ const VOL = {
 	ambience: 0.08,
 	footstep: 0.3,
 	footstepRun: 0.36,
+	crawl: 0.28,
 	jump: 0.32,
 	land: 0.3,
 	ui: 0.2
@@ -16,6 +17,12 @@ const FOOTSTEPS = [
 	"footstep_02.webm",
 	"footstep_03.webm",
 	"footstep_04.webm"
+];
+
+const CRAWLS = [
+	"crawl_00.webm",
+	"crawl_01.webm",
+	"crawl_02.webm"
 ];
 
 let runtime = null;
@@ -462,6 +469,7 @@ function updatePlayer() {
 	const dead = !!globalThis.isPlayerDead;
 	const autoWalk = player.instVars.AutoWalk
 	const isRunning = player.instVars.isPlayerRunning
+	const isCrawling = !!player.instVars.isPlayerCrawling
 
 	let shiftDown = false;
 	const kb = runtime.objects.Keyboard;
@@ -483,12 +491,17 @@ function updatePlayer() {
 	}
 
 	if (!dead && onFloor && moving && !autoWalk) {
-		const interval = shiftDown ? 0.28 : 0.45;
+		const interval = isCrawling ? 0.58 : (shiftDown ? 0.28 : 0.45);
 		footstepTimer += runtime.dt;
 		if (footstepTimer >= interval) {
 			footstepTimer = 0;
-			const file = FOOTSTEPS[(Math.random() * FOOTSTEPS.length) | 0];
-			playSfx(file, shiftDown ? VOL.footstepRun : VOL.footstep);
+			if (isCrawling) {
+				const file = CRAWLS[(Math.random() * CRAWLS.length) | 0];
+				playSfx(file, VOL.crawl);
+			} else {
+				const file = FOOTSTEPS[(Math.random() * FOOTSTEPS.length) | 0];
+				playSfx(file, shiftDown ? VOL.footstepRun : VOL.footstep);
+			}
 		}
 	} else {
 		footstepTimer = 0;

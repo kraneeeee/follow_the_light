@@ -351,6 +351,30 @@
 					}
 				},
 				{
+					"name": "crawl_00.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 801001001001010,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "crawl_01.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 801001001001011,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "crawl_02.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 801001001001012,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
 					"name": "jump.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 801001001001006,
