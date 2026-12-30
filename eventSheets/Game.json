@@ -2810,6 +2810,58 @@
 				}
 			],
 			"sid": 792998532949189
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-by-wall",
+					"objectClass": "player",
+					"sid": 551618746977323,
+					"behaviorType": "Platform",
+					"parameters": {
+						"side": "left"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "player",
+					"sid": 638665950206729,
+					"parameters": {
+						"animation": "\"Idle\"",
+						"from": "beginning"
+					}
+				}
+			],
+			"sid": 141402418151926
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-by-wall",
+					"objectClass": "player",
+					"sid": 168048860683331,
+					"behaviorType": "Platform",
+					"parameters": {
+						"side": "right"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "player",
+					"sid": 511789544213218,
+					"parameters": {
+						"animation": "\"Idle\"",
+						"from": "beginning"
+					}
+				}
+			],
+			"sid": 356934078408421
 		}
 	],
 	"sid": 480381964951787
